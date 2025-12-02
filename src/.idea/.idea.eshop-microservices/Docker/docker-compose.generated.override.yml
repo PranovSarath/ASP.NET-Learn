@@ -1,0 +1,112 @@
+# This is a generated file. Not intended for manual editing.
+version: "3.4"
+services:
+  basket.api:
+    build:
+      context: "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src"
+      dockerfile: "Services/Basket/Basket.API/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/Basket.API.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "basketapi:dev"
+    ports: []
+    volumes:
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src/Services/Basket/Basket.API:/app:rw"
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src:/src:rw"
+    - "/Users/pranovsarath/.nuget/packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  catalog.api:
+    build:
+      context: "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src"
+      dockerfile: "Services/Catalog/Catalog.API/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/Catalog.API.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "catalogapi:dev"
+    ports: []
+    volumes:
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src/Services/Catalog/Catalog.API:/app:rw"
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src:/src:rw"
+    - "/Users/pranovsarath/.nuget/packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  discount.grpc:
+    build:
+      context: "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src"
+      dockerfile: "Services/Discount/Discount.Grpc/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/Discount.Grpc.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "discountgrpc:dev"
+    ports: []
+    volumes:
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src/Services/Discount/Discount.Grpc:/app:rw"
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src:/src:rw"
+    - "/Users/pranovsarath/.nuget/packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  ordering.api:
+    build:
+      context: "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src"
+      dockerfile: "Services/Ordering/Ordering.API/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/Ordering.API.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "orderingapi:dev"
+    ports: []
+    volumes:
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src/Services/Ordering/Ordering.API:/app:rw"
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src:/src:rw"
+    - "/Users/pranovsarath/.nuget/packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  shopping.web:
+    build:
+      context: "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src"
+      dockerfile: "WebApps/Shopping.Web/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/Shopping.Web.dll"
+    environment:
+      ASPNETCORE_STATICWEBASSETS: "/app/bin/Debug/net8.0/Shopping.Web.staticwebassets.runtime.CT.json"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "shoppingweb:dev"
+    ports: []
+    volumes:
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src/WebApps/Shopping.Web:/app:rw"
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src:/src:rw"
+    - "/Users/pranovsarath/.nuget/packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  yarpapigateway:
+    build:
+      context: "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src"
+      dockerfile: "ApiGateways/YarpApiGateway/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/YarpApiGateway.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "yarpapigateway:dev"
+    ports: []
+    volumes:
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src/ApiGateways/YarpApiGateway:/app:rw"
+    - "/Users/pranovsarath/Documents/dotNET/Udemy/EShopMicroservices/src:/src:rw"
+    - "/Users/pranovsarath/.nuget/packages:/home/app/.nuget/packages"
+    working_dir: "/app"
